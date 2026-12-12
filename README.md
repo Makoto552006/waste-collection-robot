@@ -38,7 +38,7 @@ The planned system consists of the following components:
 - [x] Development environment setup
 - [x] OpenCV installation
 - [x] Basic image loading and processing
-- [ ] PET bottle detection using YOLO
+- [x] PET bottle detection using YOLO
 - [ ] Object position estimation
 - [ ] Robot simulation
 - [ ] Robotic arm control
