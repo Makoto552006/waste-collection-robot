@@ -4,10 +4,13 @@ from ultralytics import YOLO
 model = YOLO("yolo26n.pt")
 
 # Run object detection
-results = model("images/bottle.jpg")
+results = model("images/person_bottle2.jpg",conf = 0.1)
 
 # Display detection results
 for result in results:
+    # Initialize object counters
+    person_count = 0
+    bottle_count = 0
     for box in result.boxes:
 
         #Get bounding box coordinates
@@ -24,12 +27,24 @@ for result in results:
         
         # Display detection information
         if class_name in ["bottle", "person"]:
+            # Count detected objects
+            if class_name == "bottle":
+                bottle_count += 1
+            elif class_name == "person":
+                person_count += 1
             print(f"Class: {class_name}")
             print(f"Confidence: {confidence:.2f}")
             print(f"Bounding Box: ({x1:.1f}, {y1:.1f}, {x2:.1f}, {y2:.1f})")
             print(f"Center: ({center_x:.1f}, {center_y:.1f})")
             print("--------------------")
 
+    
     # Save detection image
     result.save(filename="images/results/bottle_detection.PNG")
+# Display object counts
+print("========== Detection Summary ==========")
+print(f"Person: {person_count}")
+print(f"Bottle: {bottle_count}")
+print("=======================================")
+    
             
