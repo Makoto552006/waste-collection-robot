@@ -11,6 +11,10 @@ for result in results:
     # Initialize object counters
     person_count = 0
     bottle_count = 0
+
+    # Store detected bottle candidates
+    bottle_candidates = []
+    
     for box in result.boxes:
 
         #Get bounding box coordinates
@@ -30,6 +34,11 @@ for result in results:
             # Count detected objects
             if class_name == "bottle":
                 bottle_count += 1
+                bottle_candidates.append({
+                    "confidence": confidence,
+                    "center_x": center_x,
+                    "center_y": center_y
+                })
             elif class_name == "person":
                 person_count += 1
             print(f"Class: {class_name}")
@@ -46,5 +55,20 @@ print("========== Detection Summary ==========")
 print(f"Person: {person_count}")
 print(f"Bottle: {bottle_count}")
 print("=======================================")
+
+# Select the bottle with the highest confidence
+if bottle_candidates:
+    target_bottle = max(
+        bottle_candidates,
+        key=lambda bottle: bottle["confidence"]
+    )
+
+    print("========== Target Bottle ==========")
+    print(f"Confidence: {target_bottle['confidence']:.2f}")
+    print(f"Center: ({target_bottle['center_x']:.1f}, "
+          f"{target_bottle['center_y']:.1f})")
+    print("===================================")
+else:
+    print("No bottle detected.")
     
             

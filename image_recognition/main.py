@@ -1,5 +1,4 @@
 import cv2
-
 image= cv2.imread("images/bottle.jpg")
 
 if image is None:
